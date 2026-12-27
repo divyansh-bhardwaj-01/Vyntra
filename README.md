@@ -72,4 +72,5 @@ Current limitations
 - Network connectivity. The app uses STUN without a TURN relay. On restrictive networks, chat may work even when audio or video cannot connect.
 - Server restarts. Chat history, participant lists, and connection tickets live in server memory. After a restart, participants need to rejoin.
 - Room size. Each browser connects directly to the other participants, so larger calls require more upload bandwidth and processing power.
+- 
 Built by Divyansh Bhardwaj.
