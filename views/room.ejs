@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vyntra Meeting Room</title>
+
+    <link rel="stylesheet" href="/css/room.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Vyntra</h2>
+
+        <div class="invite-section">
+            <button id="copyButton">Copy Link</button>
+
+            <input type="hidden" id="roomId" value="<%= roomId %>">
+
+            <span id="copyMessage">Link copied!</span>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="video-container">
+
+            <input type="hidden" id="ticket" value="<%= ticket %>">
+
+            <div id="videoGrid">
+                <div class="video-box">
+                    <h3><%= userName %> (You)</h3>
+                    <video id="localVideo" autoplay playsinline muted></video>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="chat-container">
+
+            <!-- Sidebar Tabs -->
+            <div class="sidebar-tabs">
+
+                <button id="chatTab" class="tab-button active">
+                    💬 Chat
+                </button>
+
+                <button id="participantsTab" class="tab-button">
+                    👥 Participants <span id="participantCount">0</span>
+                </button>
+
+            </div>
+
+            <!-- Chat Panel -->
+            <div id="chatPanel" class="sidebar-panel">
+
+                <div class="chat-messages" id="chatMessages"></div>
+
+                <div class="chat-input">
+
+                    <input type="text" id="messageInput" placeholder="Type a message...">
+
+                    <button id="sendButton">Send</button>
+
+                </div>
+
+            </div>
+
+            <!-- Participants Panel -->
+            <div id="participantsPanel" class="sidebar-panel" style="display: none;">
+
+                <ul id="participantsList"></ul>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <footer>
+
+        <button id="muteButton" disabled>🎤 Mute</button>
+
+        <button id="cameraButton" disabled>📷 Camera</button>
+
+        <button id="shareButton" disabled>🖥️ Share Screen</button>
+
+        <% if (isHost) { %>
+            <button id="endButton" disabled>End for Everyone</button>
+        <% } %>
+
+        <button id="leaveButton">📞 Leave Meeting</button>
+
+    </footer>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/room.js"></script>
+
+</body>
+
+</html>

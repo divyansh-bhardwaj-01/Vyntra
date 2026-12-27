@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vyntra | Video Meet & Chat</title>
+
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="first">
+            <h2><span>Vyn</span>tra</h2>
+            <p>video meet and <span>chat</span></p>
+        </div>
+
+        <div class="second">
+            <h2>Connect . <span>chat</span> . meet</h2>
+        </div>
+
+    </header>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Join Room Section -->
+        <div class="middle" id="joinSection" style="display: <%= creating ? 'none' : 'block' %>;">
+
+            <h1><span>Join</span> a room</h1>
+
+            <p>Already have a room? Enter your details to join.</p>
+
+
+            <form action="/join-room" method="POST">
+                <input type="hidden" name="roomId" value="<%= roomId %>">
+
+                <input type="text" name="name" placeholder="Enter your name" required>
+
+                <input type="password" name="password" placeholder="Enter room password" required>
+
+                <p style="color: red;">
+                    <%= creating ? '' : error %>
+                </p>
+
+                <button type="submit">Join Room</button>
+
+            </form>
+
+            <p>Don't have a room?</p>
+
+            <button type="button" onclick="showCreateRoom()">
+                Create Room
+            </button>
+
+        </div>
+
+
+        <!-- Create Room Section -->
+        <div class="middle" id="createSection" style="display: <%= creating ? 'block' : 'none' %>;">
+
+            <h1><span>Create</span> a room</h1>
+
+            <p>Create your own room and invite others to connect.</p>
+
+            <form action="/create-room" method="POST">
+
+                <input type="text" name="name" placeholder="Enter your name" required>
+
+                <input type="password" name="password" placeholder="Set room password" required>
+
+                <% if (creating && error) { %>
+                    <p style="color: red;"><%= error %></p>
+                <% } %>
+
+                <button type="submit">Create Room</button>
+
+            </form>
+
+            <p>Already have a room?</p>
+
+            <button type="button" onclick="showJoinRoom()">
+                Back to Join Room
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="foot">
+
+        <p>Made with ❤️ by <span>Divyansh Bhardwaj</span></p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function showCreateRoom() {
+
+            document.getElementById("joinSection").style.display = "none";
+
+            document.getElementById("createSection").style.display = "block";
+
+        }
+
+
+        function showJoinRoom() {
+
+            document.getElementById("createSection").style.display = "none";
+
+            document.getElementById("joinSection").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
